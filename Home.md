@@ -15,7 +15,7 @@ The four folders in this repository are:
 
 ![hostcode architecture](https://raw.githubusercontent.com/Infineon/Assets/master/Pictures/optiga_trust_x_stack_generic.jpg)
 
-See [Crypt and Util API](#)
+See [Crypt and Util API](#crypt_util_api)
 
 ### Hostcode architecture with mapped sources/headers
 The figure uses relative to <repo_root>/optiga/ paths
