@@ -1,4 +1,4 @@
-<a name="crypt_util_api"></a>
+<a name="crypt_api"></a>
 
 [tocstart]: # (toc start)
 
@@ -12,12 +12,6 @@
     * [optiga_crypt_ecdsa_verify](#optiga_crypt_ecdsa_verify)
     * [optiga_crypt_ecdh](#optiga_crypt_ecdh)
     * [optiga_crypt_tls_prf_sha256](#optiga_crypt_tls_prf_sha256)
-  * optiga_util.h
-    * [optiga_util_open_application](#optiga_util_open_application)
-    * [optiga_util_read_data](#optiga_util_read_data)
-    * [optiga_util_read_metadata](#optiga_util_read_metadata)
-    * [optiga_util_write_data](#optiga_util_write_data)
-    * [optiga_util_write_metadata](#optiga_util_write_metadata)
 
 [tocend]: # (toc end)
 
