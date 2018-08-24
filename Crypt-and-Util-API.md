@@ -1,3 +1,5 @@
+<a name="crypt_util_api"></a>
+
 [tocstart]: # (toc start)
 
   * optiga_crypt.h
