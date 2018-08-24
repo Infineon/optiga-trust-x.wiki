@@ -47,9 +47,12 @@
 # <a name="optiga_util_read_data"></a>optiga_util_read_data
 
   * **Prototype**
-	```c
-	optiga_lib_status_t optiga_util_read_data(uint16_t optiga_oid, uint16_t offset, uint8_t * buffer,  uint16_t * bytes_to_read);
-	```
+    ```c
+    optiga_lib_status_t optiga_util_read_data(uint16_t optiga_oid,
+                                              uint16_t offset,
+                                              uint8_t * buffer,
+                                              uint16_t * bytes_to_read);
+    ```
   * **Description:**  Retrieves the requested data that is stored from the user provided data object.
   * **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
   * **Arguments:**
@@ -102,9 +105,11 @@ optiga_lib_status_t example_optiga_util_read_data(void)
 # <a name="optiga_util_read_metadata"></a>optiga_util_read_metadata
 
   * **Prototype**
-	```c
-        optiga_lib_status_t optiga_util_read_metadata(uint16_t optiga_oid, uint8_t * buffer, uint16_t * bytes_to_read);
-	```
+    ```c
+    optiga_lib_status_t optiga_util_read_metadata(uint16_t optiga_oid,
+                                                  uint8_t * buffer,
+                                                  uint16_t * bytes_to_read);
+    ```
   * **Description:**  Reads the metadata of the user provided data object.
   * **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
   * **Arguments:**
@@ -158,9 +163,13 @@ optiga_lib_status_t example_optiga_util_read_metadata(void)
 # <a name="optiga_util_write_data"></a>optiga_util_write_data
 
   * **Prototype**
-	```c
-        optiga_lib_status_t optiga_util_write_data(uint16_t optiga_oid, uint8_t write_type, uint16_t offset, uint8_t * buffer, uint16_t bytes_to_write);
-	```
+    ```c
+    optiga_lib_status_t optiga_util_write_data(uint16_t optiga_oid, 
+                                               uint8_t write_type, 
+                                               uint16_t offset,
+                                               uint8_t * buffer,
+                                               uint16_t bytes_to_write);
+    ```
   * **Description:**  Writes the data provided by the user into the specified data object.
   * **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
   * **Arguments:**
@@ -211,9 +220,11 @@ optiga_lib_status_t example_optiga_util_write_data(void)
 # <a name="optiga_util_write_metadata"></a>optiga_util_write_metadata
 
   * **Prototype**
-	```c
-        optiga_lib_status_t optiga_util_write_metadata(uint16_t optiga_oid, uint8_t * buffer, uint8_t bytes_to_write);
-	```
+    ```c
+    optiga_lib_status_t optiga_util_write_metadata(uint16_t optiga_oid,
+                                                   uint8_t * buffer,
+                                                   uint8_t bytes_to_write);
+    ```
   * **Description:**  Writes metadata for the user provided data object.
   * **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
   * **Arguments:**
