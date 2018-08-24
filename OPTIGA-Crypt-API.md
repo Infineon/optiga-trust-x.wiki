@@ -18,10 +18,10 @@
 # <a name="optiga_crypt_random"></a>optiga_crypt_random
 
   * **Prototype**
-	```
+	```c
 	optiga_lib_status_t optiga_crypt_random(optiga_rng_type_t rng_type,
-											uint8_t * random_data,
-											uint16_t random_data_length)
+                                            uint8_t * random_data,
+                                            uint16_t random_data_length);
 	```
   * **Description:**  Generate random number of given random_type
   * **Arguments:**
@@ -34,7 +34,7 @@
     * `0x0000` in case of success (`OPTIGA_LIB_SUCCESS`)
 	* `0xffff` in case of failure (`OPTIGA_LIB_ERROR`)
   * **Example:**
-  ```
+  ```c
 	int32_t example_toolbox_random(Void)
 	{
 		optiga_lib_status_t status = (int32_t)OPTIGA_LIB_ERROR;
@@ -60,7 +60,7 @@
 # <a name="optiga_crypt_hash_start"></a>optiga_crypt_hash_start
 
 * **Prototype**
-```
+```c
 optiga_lib_status_t optiga_crypt_hash_start(optiga_hash_context_t * hash_ctx)
 ```
 * **Description:**   Initialize the hash context and export the same to host. No options to hash the data... use #optiga_crypt_hash_continue to hash the data.
@@ -74,10 +74,10 @@ optiga_lib_status_t optiga_crypt_hash_start(optiga_hash_context_t * hash_ctx)
 # <a name="optiga_crypt_hash_update"></a>optiga_crypt_hash_update
 
 * **Prototype**
-```
+```c
 optiga_lib_status_t optiga_crypt_hash_start(optiga_hash_context_t * hash_ctx,
                                             bool_t source_of_data_to_hash,
-                                            void * data_to_hash)
+                                            void * data_to_hash);
 ```
 * **Description:**    Continue hashing for the given data and export the context. If source_of_data_to_hash = 1, Then source of data is from OPITGA (#hash_data_in_optiga_t). If source_of_data_to_hash = 0, Then source of data is from Host (#hash_data_from_host_t). Based on source type, data_to_hash is internally considered accordingly.<br>
 * **Arguments:**
@@ -90,7 +90,7 @@ optiga_lib_status_t optiga_crypt_hash_start(optiga_hash_context_t * hash_ctx,
 # <a name="optiga_crypt_hash_finalize"></a>optiga_crypt_hash_finalize
 
 * **Prototype**
-```
+```c
 optiga_lib_status_t optiga_crypt_hash_finalize(optiga_hash_context_t * hash_ctx,
                                                uint8_t * hash_output)
 ```
@@ -106,12 +106,12 @@ optiga_lib_status_t optiga_crypt_hash_finalize(optiga_hash_context_t * hash_ctx,
 # <a name="optiga_crypt_ecc_generate_keypair"></a>optiga_crypt_ecc_generate_keypair
 
 * **Prototype**
-```
+```c
 optiga_lib_status_t optiga_crypt_ecc_generate_keypair(optiga_ecc_curve_t curve_id,
                                                       optiga_key_usage_t key_usage,
                                                       optiga_key_id_t private_key,
                                                       uint8_t * public_key,
-                                                      uint16_t * public_key_length)
+                                                      uint16_t * public_key_length);
 ```
 * **Description:**     To generate a ecc keypair.
 * **Arguments:**
@@ -129,7 +129,7 @@ optiga_lib_status_t optiga_crypt_ecc_generate_keypair(optiga_ecc_curve_t curve_i
 	* `0x0000` in case of success (`OPTIGA_LIB_SUCCESS`)
 	* `0xffff` in case of failure (`OPTIGA_LIB_ERROR`)
 * **Example:**
-	```
+	```c
 	int32_t example_toolbox_genkey( void )
 	{
 		optiga_lib_status_t status = OPTIGA_LIB_ERROR;
@@ -140,10 +140,10 @@ optiga_lib_status_t optiga_crypt_ecc_generate_keypair(optiga_ecc_curve_t curve_i
 
 		//invoke optiga command to generate a key pair.
 		status = optiga_crypt_ecc_generate_keypair( OPTIGA_ECC_NIST_P_256,
-												OPTIGA_KEY_USAGE_KEY_AGREEMENT | OPTIGA_KEY_USAGE_AUTHENTICATION,
-												OPTIGA_KEY_STORE_ID_E0F0,
-												public_key,
-												(uint16_t *)&public_key_len ) ;
+                                                    OPTIGA_KEY_USAGE_KEY_AGREEMENT | OPTIGA_KEY_USAGE_AUTHENTICATION,												 
+                                                    OPTIGA_KEY_STORE_ID_E0F0,
+                                                    public_key,
+                                                    (uint16_t *)&public_key_len ) ;
 		if ( status != OPTIGA_LIB_SUCCESS )
 		{
 			sprintf(stderr, "Generate Public Private Key Paire - Failed: 0x%04X\n", (int32_t)status);
@@ -156,12 +156,12 @@ optiga_lib_status_t optiga_crypt_ecc_generate_keypair(optiga_ecc_curve_t curve_i
 # <a name="optiga_crypt_ecdsa_sign"></a>optiga_crypt_ecdsa_sign
 
 * **Prototype**
-```
+```c
 optiga_lib_status_t optiga_crypt_ecdsa_sign(uint8_t * digest,
                                             uint8_t digest_length,
                                             optiga_key_id_t private_key,
                                             uint8_t * signature,
-                                            uint8_t * signature_length)
+                                            uint8_t * signature_length);
 ```
 * **Description:**     To generate the signature for the given digest using the private key from the security chip. The private key oid can be either from the session (volatile) or key store (non volatile). If the private key is not available in the respective OID, this would lead to an error.
 * **Arguments:**
@@ -174,7 +174,7 @@ optiga_lib_status_t optiga_crypt_ecdsa_sign(uint8_t * digest,
 	* `0x0000` in case of success (`OPTIGA_LIB_SUCCESS`)
 	* `0xffff` in case of failure (`OPTIGA_LIB_ERROR`)
 * **Example:**
-	```
+	```c
 	int32_t example_toolbox_signature(Void)
 	{
 		optiga_lib_status_t status = (int32_t)OPTIGA_LIB_ERROR;
