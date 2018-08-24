@@ -5,6 +5,7 @@
     * [optiga_util_read_metadata](#optiga_util_read_metadata)
     * [optiga_util_write_data](#optiga_util_write_data)
     * [optiga_util_write_metadata](#optiga_util_write_metadata)
+
 [tocend]: # (toc end)
 
 # <a name="optiga_util_open_application"></a>optiga_util_open_application
