@@ -230,11 +230,11 @@ optiga_lib_status_t optiga_crypt_ecdsa_verify(uint8_t * digest,
 	* `signature`:           Pointer to a given signature buffer, must not be NULL.
 	* `signature_length`:    Length of signature
 	* `public_key_source_type`:    Public key from host / public key of certificate OID from OPTIGA. Value must be one of the below
-           * `OPTIGA_CRYPT_OID_DATA`: if the public key is to used from the certificate data object from OPTIGA.
-           * `OPTIGA_CRYPT_HOST_DATA`: if the public key is provided by host.
-        * `public_key`:    Public key from host / public key of certificate OID. Value must be one of the below
-           * For certificate OID, pointer OID value must be passed.
-           * For Public key from host, pointer to #public_key_from_host_t instance.
+		* `OPTIGA_CRYPT_OID_DATA`: if the public key is to used from the certificate data object from OPTIGA.
+		* `OPTIGA_CRYPT_HOST_DATA`: if the public key is provided by host.
+	* `public_key`:    Public key from host / public key of certificate OID. Value must be one of the below
+		* For certificate OID, pointer OID value must be passed.
+		* For Public key from host, pointer to #public_key_from_host_t instance.
 * **Returns:** 
 	* `0x0000` in case of success (`OPTIGA_LIB_SUCCESS`)
 	* `0xffff` in case of failure (`OPTIGA_LIB_ERROR`)
@@ -341,8 +341,8 @@ optiga_lib_status_t optiga_crypt_ecdh(optiga_key_id_t private_key,
 	* `private_key`:      Object ID of the private key stored in OPTIGA. Possible values are from the `optiga_key_id_t `. Argument check for private_key is not done since OPTIGA will provide an error for invalid private_key.
 	* `public_key`:       Pointer to the public key structure for shared secret generation with its properties, must not be NULL. Provide the inputs according to the structure type `public_key_from_host_t`
 	* `export_to_host`:
-            * `TRUE` (1): - Exports the generated shared secret to Host.
-            * `FALSE` (0): - Stores the generated shared secret into the session object ID.
+		* `TRUE` (1): - Exports the generated shared secret to Host.
+		* `FALSE` (0): - Stores the generated shared secret into the session object ID.
 	* `shared_secret`:    Pointer to the shared secret buffer, only if **export_to_host** is TRUE. Otherwise supply NULL as input.
 * **Returns:** 
 	* `0x0000` in case of success (`OPTIGA_LIB_SUCCESS`)
@@ -453,17 +453,16 @@ optiga_lib_status_t optiga_crypt_tls_prf_sha256(uint16_t secret,
 * **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
 * **Arguments:**
 	* `secret`:      Object ID of the secret stored in OPTIGA.
-            * `OPTIGA_KEY_ID_SESSION_BASED`: from `optiga_key_id_t`, indicates the secret is available.
-            * in the session context acquired by the instance.
-            * or any OPTIGA data object ID(16 bit OID) which holds the secret. (available from FW versions >= 1.40.1118)
+		* `OPTIGA_KEY_ID_SESSION_BASED`: from `optiga_key_id_t`, indicates the secret is available in the session context
+		* or any OPTIGA data object ID(16 bit OID) which holds the secret. (available from FW versions >= 1.40.1118)
 	* `label`:       Not applicable.
-        * `label_length`:  Not applicable.
+	* `label_length`:  Not applicable.
 	* `seed`:  Valid pointer to the seed, must not be NULL.
 	* `seed_length`:    Length of the seed.
 	* `derived_key_length`:    Length of derived key.
 	* `export_to_host`:              
-            * `TRUE` (1): - Exports the derived key to Host.
-            * `FALSE` (0): - Stores the derived key into the session object ID.
+		* `TRUE` (1): - Exports the derived key to Host.
+		* `FALSE` (0): - Stores the derived key into the session object ID.
 	* `derived_key`:    Pointer to the valid buffer with a minimum size of derived_key_length, in case of exporting the key to host(**export_to_host= TRUE**). Otherwise set to NULL.
 * **Returns:** 
 	* `0x0000` in case of success (`OPTIGA_LIB_SUCCESS`)
