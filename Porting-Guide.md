@@ -1,19 +1,18 @@
 The Platform Abstraction Layer (PAL) APIs have to be updated to integrate the OPTIGA™ Trust X host libraries
 in the local host target platform.
-The PAL reference code for the XMC4500 Relax kit is provided as part of package which can be used. The
-implementation can be referred in “<INSTALLDIR>/pal/xmc4500” and the header files are available in
-“<INSTALLDIR>/optiga/include” with the required APIs used by upper layers. The header files are platform
-agnostic and would not require any change. The low level drivers used by PAL for XMC4500 are configured and
-generated using DAVE™.
+The PAL reference code for the XMC4500 Relax kit (with DAVE™ IDE) is provided as a reference. The
+implementation can be referred in “<repo_root>/pal/xmc_dave” and the header files are available in
+“<repo_root>/optiga/include” with the required APIs used by upper layers. The header files are platform
+agnostic and would not require any change. The low level drivers used by PAL for XMC4500 are configured and generated using DAVE™ IDE.
 
 # Communication with OPTIGA™ Trust X
 
-The hardware/platform resource configuration with respect to I2C master and GPIOs (Vdd and Reset) are to be
+The hardware/platform resource configuration with respect to I<sup>2</sup>C master and GPIOs (Vdd and Reset) are to be
 updated in pal_ifx_i2c_config.c. These configurations are used by the IFX I2C implementation to communicate
 with OPTIGA™ Trust X.
 
-Update I2C master platform specific context[e.g. (void*)&i2c_master_0]
-1)
+1) Update I2C master platform specific context[e.g. `(void*)&i2c_master_0`]
+
 ```c
 /**
 * \brief PAL I2C configuration for OPTIGA
@@ -86,7 +85,7 @@ In above example the I2C driver callback, when transmit is successful invokes th
     * `pal_gpio_set_high`
     * `pal_gpio_set_low`
 
-5) Update PAL Timer [pal_os_timer.c] to enable timer`
+5) Update PAL Timer [pal_os_timer.c] to enable timer
     * `pal_os_timer_get_time_in_milliseconds`
     * `pal_os_timer_delay_in_milliseconds`
 6) Update Event management for the asynchronous interactions for IFX I2C [pal_os_event.c]
@@ -126,3 +125,5 @@ void pal_os_event_trigger_registered_callback(void)
     }
 }
 ```
+
+Other PAL implementations according to this guide can be found inside the [<repo_root>/pal](https://github.com/Infineon/optiga-trust-x/tree/develop/pal) folder 
