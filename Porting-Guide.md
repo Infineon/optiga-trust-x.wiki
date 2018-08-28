@@ -5,8 +5,6 @@ implementation can be referred in “<repo_root>/pal/xmc_dave” and the header 
 “<repo_root>/optiga/include” with the required APIs used by upper layers. The header files are platform
 agnostic and would not require any change. The low level drivers used by PAL for XMC4500 are configured and generated using DAVE™ IDE.
 
-# Communication with OPTIGA™ Trust X
-
 The hardware/platform resource configuration with respect to I<sup>2</sup>C master and GPIOs (Vdd and Reset) are to be
 updated in pal_ifx_i2c_config.c. These configurations are used by the IFX I2C implementation to communicate
 with OPTIGA™ Trust X.
