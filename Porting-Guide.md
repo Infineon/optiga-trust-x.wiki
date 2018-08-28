@@ -27,6 +27,7 @@ pal_i2c_t optiga_pal_i2c_context_0 =
     NULL
 };
 ```
+Not all hardware platforms do support transmission of big I<sup>2</sup>C frames. OPTIGA™ Trust X hostcode is pre-configured to use at least 277 bytes per I<sup>2</sup>C frame (this usually limits internal transmit and receive I<sup>2</sup>C buffers). You will need then either modify the internal buffer sizes for I<sup>2</sup>C module (preferably), or modify the `DL_MAX_FRAME_SIZE` macro (300 bytes by default) in the _<repo\_root>/optiga/include/optiga/ifx\_i2c/ifx\_i2c\_config.h_ file
 
 2) Update platform specific context for GPIOs (Vdd and Reset) [e.g. (void*)&pin_3_4]
 ```c
