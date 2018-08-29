@@ -15,6 +15,14 @@ The four folders in this repository are:
 
 ![hostcode architecture](https://raw.githubusercontent.com/Infineon/Assets/master/Pictures/optiga_trust_x_stack_generic.jpg)
 
+### Supported Host MCUs (PALs)
+You might find a list of supported Platfroms [here](https://github.com/Infineon/optiga-trust-x/tree/master/pal). These are:
+* Espressif ESP32 with Amazon freeRTOS
+* Espressif ESP32 with freeRTOS
+* Nordic NRF52
+* Raspberry Pi (Embedded Linux)
+* Infineon XMC microcontrollers
+
 ### Hostcode architecture with mapped sources/headers
 The figure uses relative to <repo_root>/optiga/ paths
 
