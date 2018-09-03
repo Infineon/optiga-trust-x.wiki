@@ -74,8 +74,13 @@ below example.
 //I2C driver callback function when the transmit is completed successfully
 void i2c_master_end_of_transmit_callback(void)
 {
-    invoke_upper_layer_callback(gp_pal_i2c_current_ctx,
-    (uint8_t)PAL_I2C_EVENT_TX_SUCCESS);
+    invoke_upper_layer_callback(gp_pal_i2c_current_ctx, (uint8_t)PAL_I2C_EVENT_TX_SUCCESS);
+}
+
+// I2C driver callback function when the receive is completed successfully
+void i2c_master_end_of_receive_callback(void)
+{
+    invoke_upper_layer_callback(gp_pal_i2c_current_ctx, (uint8_t)PAL_I2C_EVENT_SUCCESS);
 }
 ```
 In above example the I2C driver callback, when transmit is successful invokes the handler to inform the result
