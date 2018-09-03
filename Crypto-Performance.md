@@ -6,8 +6,8 @@ The performance metrics for various schemes are provided by Table below. If not 
  
 | Scheme        |  Crypt API Function | Execution Time | Note|
 | ------------- |  ------------- | ------------- | ------------- |
-| Calculate signature|`optiga_crypt_ecdsa_sign()` FIPS 186-3  | ~60ms  | Toolbox function without message hashing  |
-| Verify signature  |  `optiga_crypt_ecdsa_verify()` FIPS 186-3  | ~85ms  |  Toolbox function without message hashing  |
+| Calculate signature|`optiga_crypt_ecdsa_sign()` FIPS 186-3  | ~60ms  | w/o message hashing  |
+| Verify signature  |  `optiga_crypt_ecdsa_verify()` FIPS 186-3  | ~85ms  |  w/o message hashing  |
 | Diffie Hellman key agreement |  `optiga_crypt_ecdh()` NIST P256 | ~65ms  |  Based on ephemeral keypair  |
 | Key pair generation  | `optiga_crypt_ecc_generate_keypair()` NIST P256 | ~80ms  |    |
 | Key derivation  | `optiga_crypt_tls_prf_sha256()` SHA256  | ~140ms  |    |
