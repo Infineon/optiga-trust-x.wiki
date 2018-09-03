@@ -7,7 +7,7 @@ The measurment setup was based on the [https://github.com/Infineon/getstarted-op
 |colspan="1"|
 !|colspan="1"| Optimisation level 
 !|colspan="1"| FLASH
-!|colspan="1"| DRAM (only compile time memory)
+!|colspan="1"| DRAM
 |-
 | rowspan="2"|only OPTIGA™ Trust X [https://github.com/Infineon/optiga-trust-x/tree/master/optiga hostcode]
 | No optim.
