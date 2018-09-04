@@ -9,7 +9,7 @@ The measurment setup was based on the [https://github.com/Infineon/getstarted-op
 !|colspan="1"| FLASH
 !|colspan="1"| DRAM
 |-
-| rowspan="2"|only OPTIGA™ Trust X [https://github.com/Infineon/optiga-trust-x/tree/master/optiga hostcode]
+| rowspan="2"|OPTIGA™ Trust X [https://github.com/Infineon/optiga-trust-x/tree/master/optiga hostcode] (w/o on-chip DTLS)
 | No optim.
 | 16k
 | 1k
@@ -27,7 +27,7 @@ The measurment setup was based on the [https://github.com/Infineon/getstarted-op
 | 46k
 | 1.6k
 |-
-| rowspan="2"| OPTIGA™ [https://github.com/Infineon/optiga-trust-x/tree/master/examples/optiga Examples ] 
+| rowspan="2"| OPTIGA™ Trust X [https://github.com/Infineon/optiga-trust-x/tree/master/examples/optiga Examples ] 
 | No optim.
 | 1.2k
 | 0.8k
