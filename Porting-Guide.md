@@ -1,3 +1,15 @@
+[tocstart]: # (toc start)
+
+Contents:
+  1. [Update I2C master platform specific context](#i2c_master)
+  2. [Update platform specific context for GPIOs](#platform_spec_context)
+  3. [Update PAL I2C APIs](#pal_i2c_api)
+  4. [Update PAL GPIO API](#pal_gpio_api)
+  5. [Update PAL Timer API](#pal_os_timer_api)
+  6. [Update Event management](#pal_os_event_api)
+
+[tocend]: # (toc end)
+
 The Platform Abstraction Layer (PAL) APIs have to be updated to integrate the OPTIGA™ Trust X host libraries
 in the local host target platform.
 The PAL reference code for the XMC4500 Relax kit (with DAVE™ IDE) is provided as a reference. The
@@ -9,7 +21,8 @@ The hardware/platform resource configuration with respect to I<sup>2</sup>C mast
 updated in pal_ifx_i2c_config.c. These configurations are used by the IFX I2C implementation to communicate
 with OPTIGA™ Trust X.
 
-1) Update I2C master platform specific context[e.g. `(void*)&i2c_master_0`]
+<a name="i2c_master"></a>
+## Update I2C master platform specific context (e.g. `(void*)&i2c_master_0`)
 
 ```c
 /**
@@ -29,7 +42,8 @@ pal_i2c_t optiga_pal_i2c_context_0 =
 ```
 Not all hardware platforms do support transmission of big I<sup>2</sup>C frames. OPTIGA™ Trust X hostcode is pre-configured to use at least 277 bytes per I<sup>2</sup>C frame (this usually limits internal transmit and receive I<sup>2</sup>C buffers). In case of shorter frame buffers, you will need then either modify the internal buffer sizes for I<sup>2</sup>C module (preferably), or modify the `DL_MAX_FRAME_SIZE` macro (300 bytes by default) in the _<repo\_root>/optiga/include/optiga/ifx\_i2c/ifx\_i2c\_config.h_ file
 
-2) Update platform specific context for GPIOs (Vdd and Reset) [e.g. (void*)&pin_3_4]
+<a name="platform_spec_context"></a>
+## Update platform specific context for GPIOs (Vdd and Reset) [e.g. (void*)&pin_3_4]
 ```c
 /**
 * \brief Vdd pin configuration for OPTIGA
@@ -50,7 +64,9 @@ pal_gpio_t optiga_reset_0 =
 };
 ```
 
-3) Update PAL I2C APIs [pal_i2c.c] to communicate with OPTIGA™ Trust X
+<a name="pal_i2c_api"></a>
+## Update PAL I2C APIs [pal_i2c.c] to communicate with OPTIGA™ Trust X
+
 The pal_i2c is expected to provide the APIs for I2C driver initialization, de-initialization, read, write and set
 bitrate kind of operations
     * `pal_i2c_init`
@@ -85,14 +101,18 @@ void i2c_master_end_of_receive_callback(void)
 ```
 In above example the I2C driver callback, when transmit is successful invokes the handler to inform the result
 
-4) Update PAL GPIO [pal_gpio.c] to power on and reset the OPTIGA™ Trust X
+<a name="pal_gpio_api"></a>
+## Update PAL GPIO API [pal_gpio.c] to power on and reset the OPTIGA™ Trust X
     * `pal_gpio_set_high`
     * `pal_gpio_set_low`
 
-5) Update PAL Timer [pal_os_timer.c] to enable timer
+<a name="pal_os_timer_api"></a>
+## Update PAL Timer API [pal_os_timer.c] to enable timer
     * `pal_os_timer_get_time_in_milliseconds`
     * `pal_os_timer_delay_in_milliseconds`
-6) Update Event management for the asynchronous interactions for IFX I2C [pal_os_event.c]
+
+<a name="pal_os_event_api"></a>
+## Update Event management for the asynchronous interactions for IFX I2C [pal_os_event.c]
     * `pal_os_event_register_callback_oneshot`
     * `pal_os_event_trigger_registered_callback`
 
