@@ -11,4 +11,4 @@ The performance metrics for various schemes are provided by Table below. If not 
 | **Diffie Hellman key agreement** |  `optiga_crypt_ecdh()` NIST P256 | _~65ms_  |  Based on ephemeral keypair  |
 | **Key pair generation** | `optiga_crypt_ecc_generate_keypair()` NIST P256 | _~80ms_  |    |
 | **Key derivation**  | `optiga_crypt_tls_prf_sha256()` TLS PRF SHA256  | _~140ms_  |    |
-| **Hash calculation**  | `optiga_crypt_hash_start()` SHA256 , `optiga_crypt_hash_update()`, `optiga_crypt_hash_finalize()`, | _~5Kbps_   |  In blocks of 500 bytes   |
+| **Hash calculation**  | `optiga_crypt_hash_start()` SHA256 , `optiga_crypt_hash_update()`, `optiga_crypt_hash_finalize()`, | _~5kB/s_   |  In blocks of 500 bytes   |
