@@ -1,0 +1,29 @@
+The possible error codes returned from the security chip are listed in Table below. If multiple commands happen to produce
+subsequent errors then only the highest-numbered error code is stored.
+
+| Field         | Code  | Description |
+| ------------- |:-----:| ----------- |
+| No error      | 0x00  | No Error |
+| Invalid OID      | 0x01|  Invalid OID |
+| Invalid Param field | 0x03 | Invalid Param field in command |
+| Invalid length field|  0x04 | Invalid Length field in command|
+| Invalid parameter in data field|  0x05|  Invalid parameter in command data field|
+| Internal process error|  0x06| Internal process error|
+| Access conditions not satisfied|  0x07|  Access conditions are not satisfied|
+| Data object boundary exceeded|  0x08|  The sum of offset and data provided (offset + data length) exceeds the max length of the data object|
+| Metadata truncation error|  0x09|  Metadata truncation error|
+| Invalid command field|  0x0A|  Invalid command field|
+| Command out of sequence|  0x0B|  Command or message out of sequence|
+| Command not available|  0x0C|<ul><li>due to termination state of the application</li><li>due to Application closed</li></ul> |
+|Insufficient buffer/ memory| 0x0D| Insufficient memory to process the command APDU|
+|Invalid Handshake message| 0x21| Illegal parameters in (D)TLS Handshake message, either in header or data.|
+|Version mismatch| 0x22| Protocol or data structure version mismatch (e.g. DTLS version, X.509 Version, ...).|
+|Insufficient/Unsupported Cipher Suite| 0x23 |Cipher suite mismatch between client and server.|
+|Unsupported extension/identifier |0x24| <ul><li>An unsupported extension found in the message</li><li>Unsupported keyusage/Algorithm extension/identifier for the usage of Private key</li></ul>
+|Unsupported Parameters| 0x25| At least one parameter received in the handshake message is not supported.|
+|Invalid Trust Anchor| 0x26| The Trust Anchor is either not loaded or the loaded Trust Anchor is invalid e.g. not well formed X.509 certificate, public key missing, ...).|
+|Trust Anchor Expired| 0x27 |The Trust Anchor loaded at OPTIGA™ Trust X is expired.|
+|Unsupported Trust Anchor| 0x28| The cryptographic algorithms specified in Trust Anchor loaded are not supported by OPTIGA™ Trust X.|
+|Invalid certificate format| 0x29 |Invalid certificate(s) in certificate message with the following reasons.| <ul><li> Invalid format</li> <li>Invalid chain of certificates</li> <li>Signature verification failure</li></ul>
+|Unsupported certificate algorithm |0x2A| At least one cryptographic algorithm specified in the certificate is not supported (e.g. hash or sign algorithms).|
+|Certificate expired| 0x2B| The certificate or at least one certificate in a certificate chain received is expired.|
