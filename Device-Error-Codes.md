@@ -13,7 +13,7 @@ subsequent errors then only the highest-numbered error code is stored.
 | Data object boundary exceeded|  0x08|  The sum of offset and data provided (offset + data length) exceeds the max length of the data object|
 | Metadata truncation error|  0x09|  Metadata truncation error|
 | Invalid command field|  0x0A|  Invalid command field|
-| Command out of sequence|  0x0B|  Command or message out of sequence|
+| Command out of sequence|  0x0B|  Command or message out of sequence. Command out of sequence means that the command which expected to use certain resources are not available or not started at chip e.g. invoking the `optiga_crypt_tls_prf_sha256()` command (which is using session) before invoking the `optiga_crypt_ecdh()` command|
 | Command not available|  0x0C|<ul><li>due to termination state of the application</li><li>due to Application closed</li></ul> |
 |Insufficient buffer/ memory| 0x0D| Insufficient memory to process the command APDU|
 |Invalid Handshake message| 0x21| Illegal parameters in (D)TLS Handshake message, either in header or data.|
