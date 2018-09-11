@@ -22,7 +22,7 @@ In the same document you can find explanation of all Object IDs (OIDs) available
 4. Platform Abstraction Layer (PAL) overview and Porting Guide are presented in the [Wiki](https://github.com/Infineon/optiga-trust-x/wiki/Porting-Guide)
 
 ### Supported Host MCUs (PALs)
-You might find a list of supported Platfroms [here](https://github.com/Infineon/optiga-trust-x/tree/master/pal). These are:
+You might find a list of supported Platforms [here](https://github.com/Infineon/optiga-trust-x/tree/master/pal). These are:
 * Espressif ESP32 with Amazon freeRTOS
 * Espressif ESP32 with freeRTOS
 * Nordic NRF52
