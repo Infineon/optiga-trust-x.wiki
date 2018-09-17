@@ -1,7 +1,7 @@
 Each OPTIGA™ Trust X security chip is populated with individual X.509 certificate with a corresponding private key.
 The certificate has a following form:
 
-_Example Certificate in DER format without pre-pended identity tags stored on chip_
+_Example Certificate in DER format **without** pre-pended identity tags stored on chip_
 ```
 30 82 01 C0 30 82 01 67 A0 03 02 01 02 02 04 01 02 03 0A 30  
 0A 06 08 2A 86 48 CE 3D 04 03 02 30 77 31 0B 30 09 06 03 55  
