@@ -7,7 +7,7 @@ The measurment setup was based on the [https://github.com/Infineon/getstarted-op
 |colspan="1"|
 !|colspan="1"| Optimisation level 
 !|colspan="1"| FLASH
-!|colspan="1"| DRAM
+!|colspan="1"| DRAM<sup>1</sup>
 |-
 | rowspan="2"|OPTIGA™ Trust X [https://github.com/Infineon/optiga-trust-x/tree/master/optiga hostcode] (w/o on-chip DTLS)
 | No optim.
@@ -42,3 +42,4 @@ The measurment setup was based on the [https://github.com/Infineon/getstarted-op
 | 13kB + ''8.5kB''
 |-
 |}
+<sup>1</sup> Ciómpile Time memmory allocation (.bss and .data sections, no heap included if it's used)
