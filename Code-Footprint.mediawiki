@@ -42,4 +42,4 @@ The measurment setup was based on the [https://github.com/Infineon/getstarted-op
 | 13kB + ''8.5kB''
 |-
 |}
-<sup>1</sup> Ciómpile Time memmory allocation (.bss and .data sections, no heap included if it's used)
+<sup>1</sup> Compile time memory allocation (.bss and .data sections, no heap included if it's used)
