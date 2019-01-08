@@ -8,9 +8,10 @@ The performance metrics for various schemes are provided by Table below. If not 
 | ------------- |  ------------- | ------------- | ------------- |
 | **Calculate signature**|`optiga_crypt_ecdsa_sign()` FIPS 186-3  | _~60ms_  | w/o message hashing  |
 | **Verify signature**  |  `optiga_crypt_ecdsa_verify()` FIPS 186-3  | _~85ms_  |  w/o message hashing  |
-| **Diffie Hellman key agreement** |  `optiga_crypt_ecdh()` NIST P256 | _~65ms_  |  Based on ephemeral keypair  |
+| **Diffie Hellman key agreement** |  `optiga_crypt_ecdh()` NIST P256 | _~65ms_  |  Based on ephemeral key pair  |
 | **Key pair generation** | `optiga_crypt_ecc_generate_keypair()` NIST P256 | _~80ms_  |    |
 | **Key derivation**  | `optiga_crypt_tls_prf_sha256()` TLS PRF SHA256  | _~140ms_  |    |
 | **Hash calculation**  | `optiga_crypt_hash_start()` SHA256 , `optiga_crypt_hash_update()`, `optiga_crypt_hash_finalize()`, | _~5kB/s_   |  In blocks of 500 bytes   |
-| **Write data**  | `optiga_util_write_data()` | _~15ms_   |  Object length 100 byte |
-| **Read data**  | `optiga_util_read_data()` | _~9ms_   |  Object length 100 byte |
+| **Random Number generation**  | `optiga_crypt_random()` | _~5ms-~7ms_   |  Object length 16 bytes, True Random Number Generator |
+| **Write data**  | `optiga_util_write_data()` | _~15ms_   |  Object length 100 bytes |
+| **Read data**  | `optiga_util_read_data()` | _~9ms_   |  Object length 100 bytes |
