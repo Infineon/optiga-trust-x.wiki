@@ -214,6 +214,32 @@ optiga_lib_status_t optiga_crypt_ecdsa_sign(uint8_t * digest,
 		return status;
 	}
 	```
+* **Note:**
+the signature has the following form:
+```
+0x000000: 02 20 38 0f 56 c8 90 53 18 9d 8f 58 b4 46 35 a0 . 8.V..S...X.F5.
+0x000010: d7 07 63 ef 9f a2 30 64 93 e4 3d bf 7b db 57 a1 ..c...0d..=.{.W.
+0x000020: b6 d7 02 20 4f 5e 3a db 6b 1a eb ac 66 9a 15 69 ... O^:.k...f..i
+0x000030: 0d 7d 46 5b 44 72 40 06 a5 7b 06 84 0f d7 6e 0f .}F[Dr@..{....n.
+0x000040: 4b 45 7f 50                                     KE.P 
+```
+
+Which has two DER encoded integers:
+
+**r:**
+```
+0x000000: 02 20 38 0f 56 c8 90 53 18 9d 8f 58 b4 46 35 a0 . 8.V..S...X.F5.
+0x000010: d7 07 63 ef 9f a2 30 64 93 e4 3d bf 7b db 57 a1 ..c...0d..=.{.W.
+0x000020: b6 d7
+```
+**s:**
+ ```
+0x000020:       02 20 4f 5e 3a db 6b 1a eb ac 66 9a 15 69 ... O^:.k...f..i
+0x000030: 0d 7d 46 5b 44 72 40 06 a5 7b 06 84 0f d7 6e 0f .}F[Dr@..{....n.
+0x000040: 4b 45 7f 50   
+```
+
+Different crypto libraries work with signatures differently, in general it's required to append a couple of bytes to this signature: SEQUENCE tag which is 0x30 and a length of the sequence, which is in **this case** is 0x44
 
 # <a name="optiga_crypt_ecdsa_verify"></a>optiga_crypt_ecdsa_verify
 
