@@ -1,5 +1,9 @@
 <a name="top"></a>
 
+## Application Note
+
+An application note which demonstrates an on-chip DTLS implementation is located [here](https://github.com/Infineon/onchipdtls-optiga-trust-x)
+
 ## Datagramm Transport Layer Security Protocol (DTLS)
 
 <a name="dtls_intro"></a>
