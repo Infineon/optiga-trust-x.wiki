@@ -5,7 +5,7 @@
 An application note which demonstrate the use cases can be found here:
 
 1. On-Chip DTLS 1.2 with OPTIGA™ Trust X can be found [here](https://github.com/Infineon/onchipdtls-optiga-trust-x)
-2. Off-Chip TLS 1.2 with OPTIGA™ Trust X by means of mbedTLS can be found [here](https://github.com/Infineon/mbedtlstls-optiga-trust-x)
+2. Off-Chip TLS 1.2 with OPTIGA™ Trust X by means of mbedTLS can be found [here](https://github.com/Infineon/mbedtls-optiga-trust-x)
 
 ## Datagramm Transport Layer Security Protocol (DTLS)
 
