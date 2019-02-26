@@ -100,4 +100,11 @@ Below you may find a sequence diagram for the DTLS Flights 1-3 supported by the 
 
 ![On-chip DTLS](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_stack_onchipdtls.jpg)
 
+### Off-chip TLS/DTLS 1.2 with OPTIGA™ Trust X Crypto Toolbox
+
+In contrast to the on-chip DTLS support, the off-chip option allows user to run a custom TLS or DTLS implementation using crypto Toolbox feature of the OPTIGA™ Trust X.
+Below you may find a sequence diagram for the DTLS supported by the OPTIGA™ Trust X Crypto Toolbox, but similarly it can be applied to a TLS handshake
+
+![Off-chip DTLS](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_x_stack_offchipdtls.jpg)
+
 [Top](#top)
