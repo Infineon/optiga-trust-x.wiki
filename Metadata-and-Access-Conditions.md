@@ -8,10 +8,10 @@ Access conditions must be fulfilled to access or use a data object.
 ## Access types
 
 There are four access types:
-- **RD**: reading a data or key object by an external command, e.g., [`optiga_util_read_data()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Util-API#optiga_util_read_data)
-- **CHA**: changing (writing or flushing) a data or key object by an external command, e.g., [`optiga_util_write_data()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Util-API#optiga_util_write_data)
+- **RD**: reading a data or key object by an external command; e.g., [`optiga_util_read_data()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Util-API#optiga_util_read_data)
+- **CHA**: changing (writing or flushing) a data or key object by an external command; e.g., [`optiga_util_write_data()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Util-API#optiga_util_write_data)
 - **DEL**: deleting a data or key object by an external command (for Trust X1, there is currently no such command available)
-- **EXE**: utilizing a data or key object implicitly by executing a complex command, e.g., [`optiga_crypt_ecdsa_sign()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Crypt-API#optiga_crypt_ecdsa_sign) or [`optiga_crypt_ecc_generate_keypair()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Crypt-API#optiga_crypt_ecc_generate_keypair).
+- **EXE**: utilizing a data or key object implicitly by executing a complex command; e.g., [`optiga_crypt_ecdsa_sign()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Crypt-API#optiga_crypt_ecdsa_sign) or [`optiga_crypt_ecc_generate_keypair()`](https://github.com/Infineon/optiga-trust-x/wiki/Trust-X-Crypt-API#optiga_crypt_ecc_generate_keypair).
 
 ## Access conditions
 
