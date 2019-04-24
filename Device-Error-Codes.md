@@ -27,3 +27,5 @@ subsequent errors then only the highest-numbered error code is stored.
 |Invalid certificate format| 0x29 |Invalid certificate(s) in certificate message with the following reasons.| <ul><li> Invalid format</li> <li>Invalid chain of certificates</li> <li>Signature verification failure</li></ul>
 |Unsupported certificate algorithm |0x2A| At least one cryptographic algorithm specified in the certificate is not supported (e.g. hash or sign algorithms).|
 |Certificate expired| 0x2B| The certificate or at least one certificate in a certificate chain received is expired.|
+|Signature verification failed| 0x2C| Signature verification failure|
+|MAC validation failed| 0x2D| Message integrity validation failure; e.g. during CCM decryption|
