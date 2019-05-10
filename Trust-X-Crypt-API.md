@@ -27,13 +27,13 @@
   * **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
   * **Arguments:**
 	* `rng_type`:  Type of random number generator
-	  * `OPTIGA_TRNG`
-	  * `OPTIGA_DRNG`
+	  * `OPTIGA_RNG_TYPE_TRNG`
+	  * `OPTIGA_RNG_TYPE_DRNG`
 	* `random_data`: Pointer to the buffer to hold the random bytes.
 	* `random_data_length`: Length of the random bytes to be generated.
   * **Returns:** 
     * `0x0000` in case of success (`OPTIGA_LIB_SUCCESS`)
-	* `0xffff` in case of failure (`OPTIGA_LIB_ERROR`)
+    * `0xffff` in case of failure (`OPTIGA_LIB_ERROR`)
   * **Example:**
   ```c
 	int32_t example_toolbox_random(Void)
