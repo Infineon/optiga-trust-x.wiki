@@ -186,32 +186,43 @@ optiga_lib_status_t optiga_crypt_ecdsa_sign(uint8_t * digest,
 	* `0xffff` in case of failure (`OPTIGA_LIB_ERROR`)
 * **Example:**
 	```c
-	int32_t example_toolbox_signature(Void)
+	optiga_lib_status_t example_optiga_crypt_ecdsa_sign(void)
 	{
-		optiga_lib_status_t status = (int32_t)OPTIGA_LIB_ERROR;
-		uint8_t 			p_out[70];
-		uint16_t			out_len = 0;
+		uint8_t digest [] = {
+			// Digest to be signed.. 
+			// Size of digest to be chosen based on Curve
+			0x61, 0xC7, 0xDE, 0xF9, 0x0F, 0xD5, 0xCD, 0x7A, 
+			0x8B, 0x7A, 0x36, 0x41, 0x04, 0xE0, 0x0D, 0x82, 
+			0x38, 0x46, 0xBF, 0xB7, 0x70, 0xEE, 0xBF, 0x8F, 
+			0x40, 0x25, 0x2E, 0x0A, 0x21, 0x42, 0xAF, 0x9C,
+		};   
 
-		uint8_t p_example_data[32] = {
-				0x22, 0xea, 0x01, 0xd4, 0x0b, 0x23, 0xb2, 0x45,
-				0x7c, 0x42, 0xdf, 0x3c, 0xfb, 0x0d, 0x33, 0x10,
-				0xb8, 0x49, 0xb7, 0xaa, 0x0a, 0x85, 0xde, 0xe7,
-				0x6a, 0xf1, 0xac, 0x31, 0x31, 0x1e, 0x8c, 0x4b
-		};
+		uint8_t signature [80];     //To store the signture generated
+		uint16_t signature_length = sizeof(signature);
 
-		printf("Calculate Signature\n");
-		status = optiga_crypt_ecdsa_sign(p_example_data, sizeof(p_example_data), eFIRST_DEVICE_PRIKEY_1, sizeof(p_out), p_out, &out_len);
-		if(OPTIGA_LIB_SUCCESS != status)
+		optiga_lib_status_t return_status;
+
+		do
 		{
-			sprintf(stderr, "Calculate Signature - Failed: 0x%04X\n", (int32_t)status);
-		}
-		else
-		{
-			printf("Calculate Signature is successful\n");
-			status = OPTIGA_LIB_SUCCESS;
-		}
+			/**
+			 * Sign the digest -
+			 *       - Use Private key from Key Store ID E0F0 
+			 */
+			return_status = optiga_crypt_ecdsa_sign(digest,
+								sizeof(digest),
+								OPTIGA_KEY_STORE_ID_E0F0,
+								signature, 
+								&signature_length);
 
-		return status;
+			if (OPTIGA_LIB_SUCCESS != return_status)
+			{
+				// Signature generation failed
+				break;
+			}
+
+		} while(FALSE);
+
+		return return_status;
 	}
 	```
 * **Note:**
