@@ -5,6 +5,8 @@ Access conditions must be fulfilled to access or use a data object.
 
 ![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_x_ac_metadata.png)
 
+Attention: Arbitrary dataobject "bottom right" with id 0xF1E2 should be **0xF1E1** (correct).
+
 ## Access types
 
 There are four access types:
