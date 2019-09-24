@@ -3,7 +3,7 @@ Trust X provides storage slots for several data objects.
 These data objects can store secret keys, public-key certificates, or general-purpose data.
 Access conditions must be fulfilled to access or use a data object.
 
-![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_x_ac_metadata.png)
+![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_x_ac_metadata.jpg)
 
 Attention: General Purpose Data 2 "bottom right" with id 0xF1E2 should be **0xF1E1** (correct).
 
