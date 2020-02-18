@@ -159,5 +159,4 @@ Let us assume the LcsO of this object is operation. In human language the access
 Since LcsO is operational you cannot change this object.
 
 Be aware that in case that the LcsO of this object is creational you can still modify the access rules to this object. Which means, that anybody heaving physical access to the device could change the Read access permission from NEV to ALW.
-At any time RD
-In [section](#metadata-associated-with-data-and-key-objects) you can 
+This is documented in table in [section](#metadata-associated-with-data-and-key-objects). The metadata of an object follows access rules as well, which are statically depended on the LcsO of the object.
