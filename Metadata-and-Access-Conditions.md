@@ -21,7 +21,7 @@ There are four access types:
 - **NEV** = 0xFF (1 B): the action is never possible and can only be performed internally
 - **LcsG(X) = 0x70 (1 B) | qualifier (1 B) | reference (1 B)**: the action is only possible in case the **global** life cycle status meets the condition given by qualifier and reference.
 - **LcsA(X) = 0xE0 (1 B) | qualifier (1 B) | reference (1 B)**: the action is only possible in case the **application** life cycle status meets the condition given by qualifier and reference.
-- *LcsO(X) = 0xE1 (1 B) | qualifier (1 B) | reference (1 B)**: the action is only possible in case the **data** object life cycle status meets the condition given by qualifier and reference.
+- **LcsO(X) = 0xE1 (1 B) | qualifier (1 B) | reference (1 B)**: the action is only possible in case the **data** object life cycle status meets the condition given by qualifier and reference.
 
 ### Qualifiers
 
@@ -151,3 +151,13 @@ There are four access types:
                                                              (that is LcsO is either initialization (in) or creation (cr) state)
                                                 d1 01 00   read access condition; always (ALW)
 ```
+### Use-case
+
+Lets assume you want to store a secret key inside of an object. So you set the following access rules:<br/>
+RD = NEV | CHA = LcsO < Op | EXE = ALW <br/>
+Let us assume the LcsO of this object is operation. In human language the access rules above would translate into following: Read access is never permitted. You can always execute "EXE" and use the key internally with OPTIGA Trust X.
+Since LcsO is operational you cannot change this object.
+
+Be aware that in case that the LcsO of this object is creational you can still modify the access rules to this object. Which means, that anybody heaving physical access to the device could change the Read access permission from NEV to ALW.
+At any time RD
+In [section](#metadata-associated-with-data-and-key-objects) you can 
