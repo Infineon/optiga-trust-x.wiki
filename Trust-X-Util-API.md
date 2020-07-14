@@ -64,6 +64,7 @@
     * Error codes from lower layers will be returned as it is.
     * The maximum value of the **\*bytes_to_read** parameter is size of buffer **p_buffer**. In case the value is greater than buffer size, memory corruption can occur.
     * **\*bytes_to_read** parameter is set to 0, in case any errors occurs while retrieving the data. initially contains the value of the user provided data length to be read. When the data is successfully retrieved, this value is updated with actual data length retrieved. In case of any errors, the value is set to 0.
+    * Keep in mind, that the actual DER encoded certificate starts from the 9th byte (offest = 9). While the certificate is prepended with identiy and length tags (see Solution Reference Manual)
   * **Returns:** 
     * `OPTIGA_LIB_SUCCESS` In case of success
     * `OPTIGA_LIB_ERROR` Error during function execurition
