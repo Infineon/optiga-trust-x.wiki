@@ -77,7 +77,7 @@ optiga_lib_status_t optiga_crypt_hash_start(optiga_hash_context_t * hash_ctx)
 
 * **Prototype**
 ```c
-optiga_lib_status_t optiga_crypt_hash_start(optiga_hash_context_t * hash_ctx,
+optiga_lib_status_t optiga_crypt_hash_update(optiga_hash_context_t * hash_ctx,
                                             bool_t source_of_data_to_hash,
                                             void * data_to_hash);
 ```
